@@ -183,6 +183,7 @@ export interface UserProfile {
   wishlist: string[]
   createdAt: string
   isDemo?: boolean
+  passwordHash?: string
 }
 
 export interface FirebaseWebConfig {

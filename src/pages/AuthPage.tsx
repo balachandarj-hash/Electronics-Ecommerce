@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Cloud, Lock, Mail, ShieldCheck, User, Zap } from 'lucide-react'
+import { Lock, Mail, User, Zap } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
 
 export const AuthPage: React.FC = () => {
@@ -244,7 +244,7 @@ export const AuthPage: React.FC = () => {
             </>
           )}
 
-          {/* Instant Demo Access Panel */}
+          {/* Quick Guest / Demo Shopper Access */}
           {!isFirebaseConnected && (
             <div
               style={{
@@ -263,40 +263,19 @@ export const AuthPage: React.FC = () => {
                   marginBottom: 10,
                 }}
               >
-                One-Click Demo Access (No Setup Needed)
+                Quick Shopper Preview
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-                <button
-                  type="button"
-                  id="demo-login-customer"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => {
-                    loginAsDemo('customer')
-                    navigate(redirectTo)
-                  }}
-                >
-                  <User size={15} /> Demo Customer
-                </button>
-                <button
-                  type="button"
-                  id="demo-login-admin"
-                  className="btn btn-navy btn-sm"
-                  onClick={() => {
-                    loginAsDemo('admin')
-                    navigate('/admin')
-                  }}
-                >
-                  <ShieldCheck size={15} /> Demo Admin
-                </button>
-              </div>
-              <p style={{ fontSize: 12, color: 'var(--ink-muted)', marginTop: 10, lineHeight: 1.45 }}>
-                <Cloud size={12} style={{ verticalAlign: 'middle', marginRight: 4 }} />
-                Ready for real multi-device Firebase Auth + Firestore? Sign in as Demo Admin and open{' '}
-                <Link to="/admin?tab=cloud" style={{ color: 'var(--electric-600)', fontWeight: 600 }}>
-                  Admin → Firebase Cloud Setup
-                </Link>
-                .
-              </p>
+              <button
+                type="button"
+                id="demo-login-customer"
+                className="btn btn-secondary btn-full btn-sm"
+                onClick={() => {
+                  loginAsDemo('customer')
+                  navigate(redirectTo)
+                }}
+              >
+                <User size={15} /> Continue as Demo Shopper
+              </button>
             </div>
           )}
         </div>

@@ -26,6 +26,7 @@ import type {
   UserProfile,
   UserRole,
 } from '../types/store'
+import { hashLocalPassword } from '../utils/crypto'
 import { getEstimatedDeliveryDate } from '../utils/format'
 
 const CART_KEY = 'voltedge_cart_v1'
@@ -34,7 +35,7 @@ const RECENT_KEY = 'voltedge_recent_v1'
 const LOCATION_KEY = 'voltedge_location_v1'
 
 function parseAdminEmails(): string[] {
-  const raw = import.meta.env.VITE_ADMIN_EMAILS || 'admin@voltedge.com'
+  const raw = import.meta.env.VITE_ADMIN_EMAILS || 'balachandar.j@gmail.com'
   return raw
     .split(',')
     .map((e: string) => e.trim().toLowerCase())
@@ -299,20 +300,28 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         notify('success', 'Signed in', 'Welcome back to VoltEdge.')
         return
       }
-      // Demo / Local fallback auth
+      // Local fallback auth with SHA-256 verification
       if (password.length < 4) {
         throw new Error('Password must be at least 4 characters.')
       }
       const list = dataService.getLocalUsers()
       const existing = list.find((u) => u.email.toLowerCase() === cleanEmail)
       if (!existing) {
-        throw new Error(
-          'No local account found for that email. Sign up or use one of the Demo Quick-Login buttons below.',
-        )
+        throw new Error('Invalid email or password.')
+      }
+      if (existing.passwordHash) {
+        const enteredHash = await hashLocalPassword(password)
+        if (enteredHash !== existing.passwordHash) {
+          throw new Error('Invalid email or password.')
+        }
       }
       dataService.setDemoSessionUid(existing.uid)
       setUser(existing)
-      notify('success', `Welcome back, ${existing.displayName}`, existing.role === 'admin' ? 'Admin Dashboard unlocked.' : undefined)
+      notify(
+        'success',
+        `Welcome back, ${existing.displayName}`,
+        existing.role === 'admin' ? 'Admin Dashboard unlocked.' : undefined,
+      )
     },
     [fb, notify],
   )
@@ -349,6 +358,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (list.some((u) => u.email.toLowerCase() === cleanEmail)) {
         throw new Error('An account with this email already exists.')
       }
+      const passwordHash = await hashLocalPassword(password)
       const adminEmails = parseAdminEmails()
       const role: UserRole = adminEmails.includes(cleanEmail) ? 'admin' : 'customer'
       const profile: UserProfile = {
@@ -356,6 +366,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         email: cleanEmail,
         displayName: cleanName,
         role,
+        passwordHash,
         addresses: [],
         wishlist: [],
         createdAt: new Date().toISOString(),
@@ -371,7 +382,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const loginWithGoogle = useCallback(async () => {
     if (!fb) {
-      notify('info', 'Firebase Not Connected Yet', 'Connect your free Firebase Spark project in Admin → Cloud Setup to enable Google Sign-In, or use Demo Login.')
+      notify('info', 'Firebase Not Connected Yet', 'Connect your free Firebase Spark project in Admin → Cloud Setup to enable Google Sign-In.')
       return
     }
     await signInWithPopup(fb.auth, fb.googleProvider)
@@ -379,19 +390,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [fb, notify])
 
   const loginAsDemo = useCallback(
-    (role: UserRole) => {
+    (_role: UserRole) => {
       const allUsers = dataService.getLocalUsers()
-      const targetEmail = role === 'admin' ? 'admin@voltedge.com' : 'alex.rivera@example.com'
       const match =
-        allUsers.find((u) => u.email.toLowerCase() === targetEmail) ||
-        INITIAL_USERS.find((u) => u.role === role)!
+        allUsers.find((u) => u.email.toLowerCase() === 'alex.rivera@example.com') ||
+        INITIAL_USERS.find((u) => u.role === 'customer')!
       dataService.setDemoSessionUid(match.uid)
       setUser(match)
-      notify(
-        'success',
-        `Signed in as ${match.displayName}`,
-        role === 'admin' ? 'You can now process orders & manage inventory.' : 'Demo customer profile active.',
-      )
+      notify('success', `Signed in as ${match.displayName}`, 'Demo customer profile active.')
     },
     [notify],
   )

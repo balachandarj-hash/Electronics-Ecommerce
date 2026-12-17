@@ -33,8 +33,8 @@ const STORAGE_KEYS = {
   questions: 'voltedge_questions_v1',
   coupons: 'voltedge_coupons_v1',
   orders: 'voltedge_orders_v1',
-  users: 'voltedge_users_v1',
-  demoSession: 'voltedge_demo_session_uid_v1',
+  users: 'voltedge_users_v2',
+  demoSession: 'voltedge_demo_session_uid_v2',
 }
 
 function readLocal<T>(key: string, fallback: T): T {

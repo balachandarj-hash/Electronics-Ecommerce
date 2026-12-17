@@ -919,16 +919,17 @@ export const INITIAL_USERS: UserProfile[] = [
     isDemo: true,
   },
   {
-    uid: 'demo-admin-1',
-    email: 'admin@voltedge.com',
-    displayName: 'Sarah Chen (Admin)',
+    uid: 'super-admin-1',
+    email: 'balachandar.j@gmail.com',
+    displayName: 'Balachandar J (Super Admin)',
     role: 'admin',
     phone: '+1 (206) 555-0148',
+    passwordHash: '73ca3eea8618a075da2ab7ef6ada5f3c08205087b30294ea9d41f15fd5df8a7b',
     addresses: [
       {
         id: 'addr-admin-1',
         label: 'HQ Operations',
-        fullName: 'Sarah Chen',
+        fullName: 'Balachandar J',
         phone: '+1 (206) 555-0148',
         street: '400 Westlake Ave N',
         city: 'Seattle',
@@ -940,7 +941,6 @@ export const INITIAL_USERS: UserProfile[] = [
     ],
     wishlist: [],
     createdAt: '2026-08-01T08:00:00Z',
-    isDemo: true,
   },
   {
     uid: 'cust-maya',

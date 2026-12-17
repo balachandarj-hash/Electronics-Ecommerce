@@ -61,7 +61,7 @@ export const AdminPage: React.FC = () => {
     isFirebaseConnected,
     firebaseProjectId,
     firebaseConfigSource,
-    loginAsDemo,
+    logout,
     products,
     orders,
     coupons,
@@ -288,36 +288,38 @@ export const AdminPage: React.FC = () => {
     setTimeout(() => window.location.reload(), 650)
   }
 
-  // Gate non-admin visitors cleanly (except allow Cloud Setup preview if needed)
-  if (!isAdmin && activeTab !== 'cloud') {
+  // Strictly gate all Admin tabs for Administrator role only
+  if (!isAdmin) {
     return (
       <div className="container" style={{ marginTop: 40 }}>
-        <div className="panel-card" style={{ maxWidth: 540, margin: '0 auto', textAlign: 'center', padding: 40 }}>
+        <div className="panel-card" style={{ maxWidth: 520, margin: '0 auto', textAlign: 'center', padding: 40 }}>
           <ShieldCheck size={42} color="var(--electric-600)" style={{ margin: '0 auto 14px' }} />
           <h1 style={{ fontSize: 24, marginBottom: 8 }}>VoltEdge Admin Operations Portal</h1>
           <p style={{ color: 'var(--ink-muted)', marginBottom: 22, lineHeight: 1.55 }}>
             {user
-              ? `You are currently signed in as ${user.displayName} (Customer). Admin privileges are required to process orders, manage inventory, and configure coupons.`
-              : 'Sign in with an Administrator account to process incoming customer orders, assign tracking numbers, and manage store inventory.'}
+              ? `You are currently signed in as ${user.displayName} (Customer). Super Admin credentials are required to access order processing, inventory, and store settings.`
+              : 'Sign in with your Super Admin email and password to process customer orders, manage inventory, and configure store settings.'}
           </p>
 
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-            {!isFirebaseConnected && (
+            {user ? (
               <button
                 type="button"
-                id="admin-gate-demo-btn"
                 className="btn btn-amber btn-lg"
-                onClick={() => loginAsDemo('admin')}
+                onClick={async () => {
+                  await logout()
+                }}
               >
-                <ShieldCheck size={17} /> Sign In as Demo Admin
+                Sign Out & Switch to Admin
               </button>
+            ) : (
+              <Link to="/auth?redirect=/admin" className="btn btn-navy btn-lg">
+                Sign In as Administrator
+              </Link>
             )}
-            <Link to="/auth?redirect=/admin" className="btn btn-navy btn-lg">
-              Sign In with Admin Email
+            <Link to="/" className="btn btn-secondary btn-lg">
+              Return to Store
             </Link>
-            <button type="button" className="btn btn-secondary btn-lg" onClick={() => setTab('cloud')}>
-              <Cloud size={17} /> Firebase Setup Guide
-            </button>
           </div>
         </div>
       </div>
