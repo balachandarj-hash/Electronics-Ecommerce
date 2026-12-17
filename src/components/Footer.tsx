@@ -66,22 +66,22 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="footer-col">
-            <h4>Operations & Cloud</h4>
+            <h4>Deals & Highlights</h4>
             <ul className="footer-links">
               <li>
-                <Link to="/admin">Admin Order Dashboard</Link>
-              </li>
-              <li>
-                <Link to="/admin?tab=inventory">Inventory Management</Link>
-              </li>
-              <li>
-                <Link to="/admin?tab=coupons">Promo Codes & Deals</Link>
-              </li>
-              <li>
-                <Link to="/admin?tab=cloud">Firebase Spark Setup</Link>
-              </li>
-              <li>
                 <Link to="/catalog?deals=true">Today's Lightning Deals</Link>
+              </li>
+              <li>
+                <Link to="/catalog?sort=rating">Top-Rated Electronics</Link>
+              </li>
+              <li>
+                <Link to="/catalog?category=wearables">Smartwatches & Wearables</Link>
+              </li>
+              <li>
+                <Link to="/catalog?category=smart-home">Smart Home & Wi-Fi Audio</Link>
+              </li>
+              <li>
+                <Link to="/catalog?category=tablets-cameras">Tablets & Cameras</Link>
               </li>
             </ul>
           </div>

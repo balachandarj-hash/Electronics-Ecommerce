@@ -27,7 +27,6 @@ export const Header: React.FC = () => {
     wishlist,
     deliveryLocation,
     setDeliveryLocation,
-    isFirebaseConnected,
     logout,
   } = useStore()
 
@@ -281,31 +280,18 @@ export const Header: React.FC = () => {
                         </button>
                       </>
                     ) : (
-                      <>
-                        <div style={{ padding: '8px 10px 10px' }}>
-                          <button
-                            type="button"
-                            className="btn btn-amber btn-full btn-sm"
-                            onClick={() => {
-                              setAccountOpen(false)
-                              navigate('/auth')
-                            }}
-                          >
-                            Sign In / Create Account
-                          </button>
-                        </div>
-                        <div className="dropdown-divider" />
+                      <div style={{ padding: '8px 10px 10px' }}>
                         <button
                           type="button"
-                          className="dropdown-item"
+                          className="btn btn-amber btn-full btn-sm"
                           onClick={() => {
                             setAccountOpen(false)
-                            navigate('/admin')
+                            navigate('/auth')
                           }}
                         >
-                          <ShieldCheck size={16} /> Admin Portal Login
+                          Sign In / Create Account
                         </button>
-                      </>
+                      </div>
                     )}
                   </div>
                 )}
@@ -354,25 +340,6 @@ export const Header: React.FC = () => {
                 </Link>
               ))}
             </nav>
-
-            <div className="subnav-right">
-              <Link
-                to="/admin?tab=cloud"
-                className={`cloud-pill ${isFirebaseConnected ? 'live' : ''}`}
-                title={
-                  isFirebaseConnected
-                    ? 'Connected to live Firebase Auth & Firestore'
-                    : 'Running in local browser storage demo mode — click to configure free Firebase Spark'
-                }
-              >
-                <span className="dot" />
-                {isFirebaseConnected ? 'Firebase Live' : 'Demo Mode'}
-              </Link>
-              <Link to="/admin" className="admin-nav-chip" id="nav-admin-portal">
-                <ShieldCheck size={14} />
-                Admin Dashboard
-              </Link>
-            </div>
           </div>
         </div>
       </header>
