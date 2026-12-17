@@ -41,9 +41,9 @@
   --warning-600: #d97706;
   --warning-50: #fffbeb;
 
-  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Amazon Ember', 'Source Sans 3', Arial, sans-serif;
+  --font-sans: 'Amazon Ember', 'Source Sans 3', Arial, sans-serif;
+  --font-mono: 'Amazon Ember', 'Source Sans 3', Arial, sans-serif;
 
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -75,8 +75,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 14.5px;
+  line-height: 1.45;
   color: var(--ink-primary);
   background-color: var(--surface-page);
   -webkit-font-smoothing: antialiased;
@@ -89,7 +89,7 @@ h4,
 h5 {
   margin: 0;
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: var(--ink-primary);
 }
 
